@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Reservar {{ experiencia.nombre }} — TurisTour{% endblock %}
+
+{% block content %}
+<section class="reservar-section">
+    <div class="container">
+        <div class="reservar-grid">
+            <div class="reservar-info">
+                <h1>Confirmar reserva</h1>
+                
+                <div class="reservar-experiencia">
+                    <div>
+                        <h2>{{ experiencia.nombre }}</h2>
+                        <p>{{ experiencia.fecha|date:"d M Y, H:i" }} hrs</p>
+                        <p>{{ experiencia.ubicacion }}</p>
+                    </div>
+                </div>
+
+                <div class="reservar-detalles">
+                    <div class="detalle-item">
+                        <span>Precio por persona</span>
+                        <span>${{ experiencia.precio_persona }}</span>
+                    </div>
+                    <div class="detalle-item">
+                        <span>Cupos disponibles</span>
+                        <span>{{ experiencia.cupos_disponibles }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reservar-form-container">
+                <form method="post" class="reservar-form">
+                    {% csrf_token %}
+
+                    {% if form.errors %}
+                        <div class="alert alert-error">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    <p>{{ error }}</p>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    <div class="form-group">
+                        <label for="id_cantidad_participantes">Número de participantes</label>
+                        {{ form.cantidad_participantes }}
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-full btn-large">Confirmar reserva</button>
+                        <a href="{% url 'detalle_experiencia' experiencia.pk %}" class="btn btn-secondary btn-full">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

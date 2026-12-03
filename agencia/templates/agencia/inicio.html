@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load weather_tags %}
+
+{% block title %}Inicio — TurisTour{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Descubre experiencias<br><em>únicas</em> en Chile</h1>
+            <p class="hero-subtitle">Viajes, aventura y cultura con los mejores guías locales.</p>
+            <a href="{% url 'catalogo' %}" class="btn btn-primary btn-large">Ver experiencias</a>
+        </div>
+    </div>
+</section>
+
+<section class="proximas">
+    <div class="container">
+        <div class="section-header">
+            <h2>Próximas experiencias</h2>
+            <p>Actividades programadas para los próximos 14 días</p>
+        </div>
+
+        <div class="grid-experiencias">
+            {% for item in experiencias_con_clima %}
+                <article class="card-experiencia">
+                    <div class="card-body">
+                        <div class="card-categorias">
+                            {% for cat in item.experiencia.categorias.all %}
+                                <span class="tag">{{ cat.nombre }}</span>
+                            {% endfor %}
+                        </div>
+                        <h3>{{ item.experiencia.nombre }}</h3>
+                        <p class="card-fecha">{{ item.experiencia.fecha|date:"d M Y, H:i" }} hrs</p>
+                        <p class="card-ubicacion">{{ item.experiencia.ubicacion }}</p>
+                        <div class="card-footer">
+                            <span class="card-precio">${{ item.experiencia.precio_persona }} por persona</span>
+                            <a href="{% url 'detalle_experiencia' item.experiencia.pk %}" class="btn btn-secondary">Ver detalle</a>
+                        </div>
+                    </div>
+                </article>
+            {% empty %}
+                <p class="empty-state">No hay experiencias próximas en este momento.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

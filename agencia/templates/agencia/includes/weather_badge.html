@@ -1,0 +1,14 @@
+{% if clima.disponible %}
+    <div class="weather-badge">
+        <div class="weather-info">
+            <span class="weather-temp">
+                {{ clima.temperatura_min|floatformat:0 }}° - {{ clima.temperatura_max|floatformat:0 }}°C
+            </span>
+            <span class="weather-cond">{{ clima.condicion|title }}</span>
+        </div>
+    </div>
+{% else %}
+    <div class="weather-badge weather-unavailable">
+        <span class="weather-info">Clima no disponible</span>
+    </div>
+{% endif %}

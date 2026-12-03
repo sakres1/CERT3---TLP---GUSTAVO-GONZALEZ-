@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}Cancelar reserva — TurisTour{% endblock %}
+
+{% block content %}
+<section class="cancelar-section">
+    <div class="container">
+        <div class="cancelar-card">
+            <h1>¿Cancelar reserva?</h1>
+            <p>Estás a punto de cancelar tu reserva para:</p>
+
+            <div class="cancelar-experiencia">
+                <h2>{{ reserva.experiencia.nombre }}</h2>
+                <p>{{ reserva.experiencia.fecha|date:"d M Y, H:i" }} hrs</p>
+                <p>{{ reserva.cantidad_participantes }} participante{{ reserva.cantidad_participantes|pluralize }}</p>
+            </div>
+
+            <p class="cancelar-advertencia">Los cupos serán liberados y estarán disponibles para otros clientes.</p>
+
+            <form method="post" class="cancelar-form">
+                {% csrf_token %}
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-danger btn-large">Sí, cancelar reserva</button>
+                    <a href="{% url 'mis_reservas' %}" class="btn btn-secondary btn-large">No, volver</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

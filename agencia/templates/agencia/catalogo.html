@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de experiencias — TurisTour{% endblock %}
+
+{% block content %}
+<section class="catalogo-header">
+    <div class="container">
+        <h1>Experiencias turísticas</h1>
+        <p>Explora nuestra oferta y encuentra tu próxima aventura</p>
+    </div>
+</section>
+
+<section class="catalogo-main">
+    <div class="container">
+        <aside class="catalogo-filters">
+            <form method="get" class="filter-form">
+                <h3>Filtros</h3>
+
+                <div class="form-group">
+                    <label for="id_q">Buscar</label>
+                    {{ form.q }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_categoria">Categoría</label>
+                    {{ form.categoria }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_fecha_desde">Desde</label>
+                    {{ form.fecha_desde }}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_fecha_hasta">Hasta</label>
+                    {{ form.fecha_hasta }}
+                </div>
+
+                <div class="form-group checkbox">
+                    {{ form.solo_disponibles }}
+                    <label for="id_solo_disponibles">Solo con cupos disponibles</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-full">Aplicar filtros</button>
+                <a href="{% url 'catalogo' %}" class="btn btn-secondary btn-full">Limpiar</a>
+            </form>
+        </aside>
+
+        <div class="catalogo-results">
+            <div class="results-header">
+                <p>{{ experiencias|length }} experiencias encontradas</p>
+            </div>
+
+            <div class="grid-experiencias">
+                {% for exp in experiencias %}
+                    <article class="card-experiencia">
+                        <div class="card-body">
+                            <div class="card-categorias">
+                                {% for cat in exp.categorias.all %}
+                                    <span class="tag">{{ cat.nombre }}</span>
+                                {% endfor %}
+                            </div>
+                            <h3>{{ exp.nombre }}</h3>
+                            <p class="card-fecha">{{ exp.fecha|date:"d M Y, H:i" }} hrs</p>
+                            <p class="card-ubicacion">{{ exp.ubicacion }}</p>
+                            <div class="card-footer">
+                                <span class="card-precio">${{ exp.precio_persona }}</span>
+                                <a href="{% url 'detalle_experiencia' exp.pk %}" class="btn btn-secondary">Ver detalle</a>
+                            </div>
+                        </div>
+                    </article>
+                {% empty %}
+                    <p class="empty-state">No se encontraron experiencias con los filtros aplicados.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

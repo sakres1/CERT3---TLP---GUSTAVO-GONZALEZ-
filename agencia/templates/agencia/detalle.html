@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load weather_tags %}
+
+{% block title %}{{ experiencia.nombre }} — TurisTour{% endblock %}
+
+{% block content %}
+<section class="detalle-hero">
+    <div class="container">
+        <div class="detalle-hero-content">
+            <div class="detalle-categorias">
+                {% for cat in experiencia.categorias.all %}
+                    <span class="tag">{{ cat.nombre }}</span>
+                {% endfor %}
+            </div>
+            <h1>{{ experiencia.nombre }}</h1>
+            <p class="detalle-ubicacion">{{ experiencia.ubicacion }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="detalle-main">
+    <div class="container">
+        <div class="detalle-grid">
+            <div class="detalle-info">
+                <h2>Descripción</h2>
+                <p>{{ experiencia.descripcion|linebreaks }}</p>
+
+                {% if clima.disponible %}
+                    <div class="detalle-clima">
+                        <h3>Pronóstico del clima</h3>
+                        {% weather_badge experiencia %}
+                    </div>
+                {% endif %}
+            </div>
+
+            <aside class="detalle-sidebar">
+                <div class="detalle-card">
+                    <div class="detalle-card-item">
+                        <span class="label">Fecha</span>
+                        <span class="value">{{ experiencia.fecha|date:"d M Y" }}</span>
+                    </div>
+                    <div class="detalle-card-item">
+                        <span class="label">Hora</span>
+                        <span class="value">{{ experiencia.fecha|date:"H:i" }} hrs</span>
+                    </div>
+                    <div class="detalle-card-item">
+                        <span class="label">Duración</span>
+                        <span class="value">{{ experiencia.duracion }}</span>
+                    </div>
+                    <div class="detalle-card-item">
+                        <span class="label">Precio</span>
+                        <span class="value precio">${{ experiencia.precio_persona }} por persona</span>
+                    </div>
+                    <div class="detalle-card-item">
+                        <span class="label">Cupos disponibles</span>
+                        <span class="value">{{ experiencia.cupos_disponibles }} de {{ experiencia.capacidad_maxima }}</span>
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        {% if reserva_propia %}
+                            <div class="alert alert-info">
+                                <p>Ya tienes una reserva activa para esta experiencia.</p>
+                                <a href="{% url 'mis_reservas' %}" class="btn btn-secondary btn-full">Ver mis reservas</a>
+                            </div>
+                        {% elif experiencia.cupos_disponibles > 0 %}
+                            <a href="{% url 'reservar' experiencia.pk %}" class="btn btn-primary btn-full btn-large">Reservar ahora</a>
+                        {% else %}
+                            <button class="btn btn-disabled btn-full btn-large" disabled>Sin cupos disponibles</button>
+                        {% endif %}
+                    {% else %}
+                        <a href="{% url 'login' %}?next={% url 'detalle_experiencia' experiencia.pk %}" class="btn btn-primary btn-full btn-large">Iniciar sesión para reservar</a>
+                    {% endif %}
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+{% endblock %}
