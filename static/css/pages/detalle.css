@@ -1,0 +1,96 @@
+.detalle-hero {
+    background-color: var(--color-bg-alt);
+    padding: var(--space-lg) 0;
+}
+
+.detalle-hero-content {
+    padding: var(--space-md) 0;
+}
+
+.detalle-categorias {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: var(--space-sm);
+}
+
+.detalle-ubicacion {
+    font-size: 1.2rem;
+    color: var(--color-text-muted);
+}
+
+.detalle-main {
+    padding: var(--space-lg) 0;
+}
+
+.detalle-grid {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: var(--space-lg);
+}
+
+.detalle-info h2 {
+    margin-bottom: var(--space-sm);
+}
+
+.detalle-info p {
+    line-height: 1.8;
+}
+
+.detalle-clima {
+    margin-top: var(--space-lg);
+    padding: var(--space-md);
+    background-color: var(--color-bg-card);
+    border-radius: var(--border-radius);
+}
+
+.detalle-clima h3 {
+    margin-bottom: var(--space-sm);
+    font-size: 1.3rem;
+}
+
+.detalle-sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.detalle-card {
+    background-color: var(--color-bg-card);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+}
+
+.detalle-card-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detalle-card-item:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--space-sm);
+}
+
+.detalle-card-item .label {
+    color: var(--color-text-muted);
+}
+
+.detalle-card-item .value {
+    font-weight: 600;
+}
+
+.detalle-card-item .value.precio {
+    color: var(--color-accent);
+    font-size: 1.2rem;
+}
+
+@media (max-width: 968px) {
+    .detalle-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detalle-sidebar {
+        position: static;
+    }
+}

@@ -1,0 +1,161 @@
+.mis-reservas-section,
+.reservar-section,
+.cancelar-section {
+    padding: var(--space-lg) 0;
+}
+
+.mis-reservas-section h1,
+.reservar-section h1,
+.cancelar-section h1 {
+    margin-bottom: var(--space-md);
+}
+
+.reservas-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.reserva-card {
+    background-color: var(--color-bg-card);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.reserva-card.reserva-cancelada {
+    opacity: 0.6;
+}
+
+.reserva-info {
+    display: flex;
+    gap: var(--space-md);
+    align-items: center;
+}
+
+.reserva-detalles h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.reserva-fecha,
+.reserva-ubicacion {
+    color: var(--color-text-muted);
+    margin-bottom: 0.5rem;
+}
+
+.reserva-meta {
+    display: flex;
+    gap: var(--space-md);
+    margin-top: var(--space-sm);
+}
+
+.reserva-costo {
+    color: var(--color-accent);
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+.reserva-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: flex-end;
+}
+
+.reserva-estado {
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.estado-activa {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: var(--color-success);
+}
+
+.estado-cancelada {
+    background-color: rgba(231, 76, 60, 0.2);
+    color: var(--color-danger);
+}
+
+.reservar-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+}
+
+.reservar-experiencia {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+}
+
+.reservar-detalles {
+    background-color: var(--color-bg-card);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+}
+
+.detalle-item {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--space-sm) 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detalle-item:last-child {
+    border-bottom: none;
+}
+
+.reservar-form-container {
+    background-color: var(--color-bg-card);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius);
+}
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+}
+
+.cancelar-card {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--color-bg-card);
+    padding: var(--space-lg);
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.cancelar-experiencia {
+    background-color: var(--color-bg-alt);
+    padding: var(--space-md);
+    border-radius: var(--border-radius);
+    margin: var(--space-md) 0;
+}
+
+.cancelar-advertencia {
+    color: var(--color-text-muted);
+    margin: var(--space-md) 0;
+}
+
+@media (max-width: 768px) {
+    .reservar-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-card {
+        grid-template-columns: 1fr;
+    }
+
+    .reserva-actions {
+        align-items: stretch;
+    }
+}

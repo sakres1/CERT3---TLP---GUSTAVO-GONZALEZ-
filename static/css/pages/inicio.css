@@ -1,0 +1,90 @@
+.hero {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+    padding: var(--space-xl) 0;
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.hero h1 em {
+    color: var(--color-accent);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-md);
+}
+
+.proximas {
+    padding: var(--space-xl) 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: var(--space-lg);
+}
+
+.section-header p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+}
+
+.grid-experiencias {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-md);
+}
+
+.card-experiencia {
+    background-color: var(--color-bg-card);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    transition: transform var(--transition);
+}
+
+.card-experiencia:hover {
+    transform: translateY(-5px);
+}
+
+.card-body {
+    padding: var(--space-sm);
+}
+
+.card-categorias {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: var(--space-xs);
+    flex-wrap: wrap;
+}
+
+.card-body h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--space-xs);
+}
+
+.card-fecha,
+.card-ubicacion {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.card-precio {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
