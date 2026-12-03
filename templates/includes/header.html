@@ -1,0 +1,29 @@
+<header class="site-header">
+    <div class="header-content">
+        <button class="hamburger" id="hamburgerBtn" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        
+        <a href="{% url 'inicio' %}" class="site-logo">
+            Turis<span>Tour</span>
+        </a>
+        
+        <div class="header-spacer"></div>
+    </div>
+    
+    <nav class="mobile-menu" id="mobileMenu">
+        <a href="{% url 'inicio' %}">Inicio</a>
+        <a href="{% url 'catalogo' %}">Experiencias</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'mis_reservas' %}">Mis reservas</a>
+            <form action="{% url 'logout' %}" method="post">
+                {% csrf_token %}
+                <button type="submit">Salir ({{ user.username }})</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+        {% endif %}
+    </nav>
+</header>
